@@ -1,0 +1,165 @@
+/* PLEASE NOTE: THESE TAILWIND IMPORTS SHOULD NEVER BE DELETED */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+/* DO NOT DELETE THESE TAILWIND IMPORTS, OTHERWISE THE STYLING WILL NOT RENDER AT ALL */
+/* Import elegant fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* Custom base styles */
+@layer base {
+  :root {
+    --color-primary: 37 99 235;
+    --color-secondary: 79 70 229;
+    --color-accent: 245 158 11;
+    --color-background: 249 250 251;
+    --color-card: 255 255 255;
+    --color-text: 17 24 39;
+    --color-text-secondary: 107 114 128;
+    --color-border: 229 231 235;
+  }
+  .dark {
+    --color-primary: 59 130 246;
+    --color-secondary: 124 58 237;
+    --color-accent: 245 158 11;
+    --color-background: 15 23 42;
+    --color-card: 30 41 59;
+    --color-text: 241 245 249;
+    --color-text-secondary: 148 163 184;
+    --color-border: 51 65 85;
+  }
+  html {
+    font-family: 'Poppins', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+  body {
+    @apply bg-background text-text;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .dark body {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+/* Custom components */
+@layer components {
+  .bg-background {
+    background-color: rgb(var(--color-background));
+  }
+  .text-text {
+    color: rgb(var(--color-text));
+  }
+  .bg-card {
+    background-color: rgb(var(--color-card));
+  }
+  .border-color {
+    border-color: rgb(var(--color-border));
+  }
+  .luxury-card {
+    @apply bg-card rounded-xl shadow-lg overflow-hidden border border-color transition-all duration-300 hover:shadow-xl;
+    background: linear-gradient(to bottom right, rgb(var(--color-card)), rgba(var(--color-card), 0.8));
+  }
+  .luxury-button {
+    @apply py-3 px-6 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+    background: linear-gradient(135deg, rgb(30, 64, 175), rgb(59, 130, 246));
+  }
+  .dark .luxury-button {
+    background: linear-gradient(135deg, rgb(30, 64, 175), rgb(96, 165, 250));
+  }
+  .luxury-input {
+    @apply w-full p-3 border border-color rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-card text-text;
+  }
+  .status-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+  .service-icon {
+    @apply p-4 rounded-lg flex items-center justify-center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+  .dark .service-icon {
+    background: linear-gradient(135deg, rgba(51, 65, 85, 0.8), rgba(51, 65, 85, 0.4));
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  .page-container {
+    @apply p-4 max-w-screen-md mx-auto;
+  }
+  .page-title {
+    @apply text-2xl font-semibold mb-6 text-text;
+  }
+}
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+/* Custom gradient backgrounds */
+.bg-luxury-gradient {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+.dark .bg-luxury-gradient {
+  background: linear-gradient(135deg, #020617, #0f172a);
+}
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.bg-purple-gradient {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+}
+.bg-blue-gradient {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+}
+.dark .bg-blue-gradient {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+}
+.bg-green-gradient {
+  background: linear-gradient(135deg, #047857, #10b981);
+}
+.bg-red-gradient {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+}
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.dark .glass-effect {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(51, 65, 85, 0.3);
+}
+/* Dark mode toggle styles */
+.theme-toggle {
+  @apply w-10 h-10 rounded-full flex items-center justify-center transition-colors;
+}
+.theme-toggle:hover {
+  @apply bg-gray-100;
+}
+.dark .theme-toggle:hover {
+  @apply bg-gray-800;
+}
+/* Credit card form styles */
+.card-input {
+  @apply luxury-input;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.1em;
+}
+.card-element {
+  @apply p-3 border border-color rounded-lg bg-card text-text;
+  min-height: 20px;
+}
+.card-element.focused {
+  @apply border-blue-500 ring-2 ring-blue-500;
+}
+.card-element.invalid {
+  @apply border-red-500;
+}
+.card-element.complete {
+  @apply border-green-500;
+}
